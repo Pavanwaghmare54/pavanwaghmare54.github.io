@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0d16"/>
+      <stop offset="1" stop-color="#17152a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9a8cff"/>
+      <stop offset="1" stop-color="#70a5ff"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#6758d6" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#6758d6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <circle cx="950" cy="290" r="330" fill="url(#glow)"/>
+  <rect x="76" y="77" width="46" height="46" rx="12" fill="#17182a" stroke="#7669d5"/>
+  <text x="99" y="109" fill="#b6a9ff" font-family="Arial,sans-serif" font-size="27" font-weight="700" text-anchor="middle">P</text>
+  <text x="145" y="108" fill="#f3f2fb" font-family="Arial,sans-serif" font-size="24" font-weight="700">Pavan Waghmare</text>
+  <text x="78" y="285" fill="#f2f1f8" font-family="Arial,sans-serif" font-size="64" font-weight="700">Salesforce Engineer</text>
+  <text x="78" y="364" fill="url(#accent)" font-family="Arial,sans-serif" font-size="64" font-weight="700">Lending &amp; Finance</text>
+  <text x="82" y="430" fill="#a2a3b4" font-family="Arial,sans-serif" font-size="25">Apex, LWC and enterprise financial services solutions.</text>
+  <path d="M82 493h210" stroke="#8173ee" stroke-width="2"/>
+  <text x="82" y="535" fill="#8f91a5" font-family="Arial,sans-serif" font-size="17" letter-spacing="3">PUNE, INDIA  ·  PAVANWAGHMARE.IN</text>
+  <circle cx="986" cy="299" r="160" fill="none" stroke="#9385ff" stroke-opacity=".23"/>
+  <circle cx="986" cy="299" r="124" fill="none" stroke="#9385ff" stroke-opacity=".16"/>
+  <text x="986" y="328" fill="#d2cdff" font-family="Arial,sans-serif" font-size="87" font-weight="500" text-anchor="middle">PW</text>
+</svg>
