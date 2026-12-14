@@ -83,7 +83,7 @@ export const portfolioData = {
         'Clear APIs',
         'FICO',
         'Paynet',
-        'Sobalt',
+        'Cobalt',
         'SAFER',
         'TValue',
         'ShipBOSS',
@@ -232,12 +232,12 @@ export const portfolioData = {
       category: 'Credit underwriting · Integrations',
       description: 'Developed integrations supporting credit underwriting, identity checks and business verification workflows.',
       contribution: [
-        'Integrated TransUnion and Equifax credit pulls, Clear person/business search, Sobalt Secretary of State search and Paynet reports.',
+        '        Integrated TransUnion and Equifax credit pulls, Clear person/business search, Cobalt Secretary of State search and Paynet reports.',
         'Connected SAFER carrier records, TValue amortization and balloon schedules, ShipBOSS truck tracking and Google address verification.',
       ],
       technologies: ['Apex', 'LWC', 'REST APIs', 'SOAP APIs'],
       icon: 'network',
-      vendors: ['TransUnion', 'Equifax', 'Clear', 'Sobalt', 'Paynet', 'SAFER', 'TValue', 'ShipBOSS', 'Google APIs'],
+      vendors: ['TransUnion', 'Equifax', 'Clear', 'Cobalt', 'Paynet', 'SAFER', 'TValue', 'ShipBOSS', 'Google APIs'],
     },
     {
       number: '03',
