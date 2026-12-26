@@ -219,7 +219,6 @@
 .footer-main > p { margin: 0; color: var(--text-dim); font-size: 9px; }
 .footer-links { display: flex; gap: 14px; }
 .footer-links a { color: var(--text-muted); font-size: 9px; transition: color .2s ease; }.footer-links a:hover { color: var(--text); }
-.footer-links .footer-resume { color: var(--accent-bright); }
 .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-block: 15px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 8px; }
 .footer-socials { display: flex; align-items: center; gap: 14px; }
 .footer-socials a { color: var(--text-muted); transition: color .2s ease; }.footer-socials a:hover { color: var(--accent-bright); }

@@ -17,7 +17,6 @@ export default function Footer() {
           {portfolioData.navigation.map((item) => (
             <a href={item.href} key={item.href}>{item.label}</a>
           ))}
-          <a className="button button-small button-outline footer-resume" href={portfolioData.resumeUrl} download>Download resume</a>
         </div>
       </div>
       <div className="container footer-bottom">
