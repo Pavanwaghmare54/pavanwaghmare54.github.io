@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, Mail, MapPin, Phone, Send } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react'
 import { portfolioData } from '../data/portfolioData'
 import SocialIcon from '../components/SocialIcon'
 
@@ -32,6 +32,11 @@ export default function Contact() {
             <a className="contact-email" href={`mailto:${portfolioData.contact.email}`}>
               <span className="contact-icon"><Mail size={18} /></span>
               <span><small>WRITE ME DIRECTLY</small><strong>{portfolioData.contact.email}</strong></span>
+              <ArrowUpRight size={16} />
+            </a>
+            <a className="contact-whatsapp" href={portfolioData.contact.whatsapp} target="_blank" rel="noreferrer">
+              <span className="whatsapp-icon"><MessageCircle size={18} /></span>
+              <span><small>TALK WITH ME ON</small><strong>WhatsApp</strong></span>
               <ArrowUpRight size={16} />
             </a>
             <div className="contact-detail"><MapPin size={16} /> {portfolioData.location}</div>

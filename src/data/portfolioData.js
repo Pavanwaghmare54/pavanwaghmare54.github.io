@@ -28,6 +28,7 @@ export const portfolioData = {
     email: 'pavanwaghmare54@gmail.com',
     linkedin: 'https://www.linkedin.com/in/pavan-waghmare-078330140/',
     github: 'https://github.com/Pavanwaghmare54',
+    whatsapp: 'https://wa.me/919096215453?text=Hii%20Pavan',
   },
   navigation: [
     { label: 'Home', href: '#home' },
