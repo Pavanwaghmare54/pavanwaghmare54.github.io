@@ -10,6 +10,7 @@ import Projects from './sections/Projects'
 import Certifications from './sections/Certifications'
 import Education from './sections/Education'
 import Contact from './sections/Contact'
+import { LanguageProvider } from './i18n/LanguageContext'
 import './App.css'
 
 function getInitialTheme() {
@@ -34,19 +35,21 @@ export default function App() {
   }, [theme])
 
   return (
-    <MotionConfig reducedMotion="user">
-      <Navbar theme={theme} onThemeToggle={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Certifications />
-        <Education />
-        <Contact />
-      </main>
-      <Footer />
-    </MotionConfig>
+    <LanguageProvider>
+      <MotionConfig reducedMotion="user">
+        <Navbar theme={theme} onThemeToggle={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')} />
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <Experience />
+          <Projects />
+          <Certifications />
+          <Education />
+          <Contact />
+        </main>
+        <Footer />
+      </MotionConfig>
+    </LanguageProvider>
   )
 }

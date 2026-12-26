@@ -2,12 +2,14 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, GraduationCap } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import { portfolioData } from '../data/portfolioData'
+import { useLanguage } from '../i18n/useLanguage'
 
 export default function Education() {
+  const { t } = useLanguage()
   return (
     <section className="section-pad" id="education">
       <div className="container">
-        <SectionHeading index="06 — EDUCATION" title="Foundations for" accent="what’s next." description="Formal education in engineering." />
+        <SectionHeading index="06 — EDUCATION" title={t('educationTitle')} accent={t('educationAccent')} description={t('educationDescription')} />
         <div className="education-grid">
           {portfolioData.education.map((item, index) => (
             <motion.article

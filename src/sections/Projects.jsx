@@ -5,6 +5,7 @@ import {
 } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import { portfolioData } from '../data/portfolioData'
+import { useLanguage } from '../i18n/useLanguage'
 
 const icons = {
   briefcase: BriefcaseBusiness,
@@ -15,6 +16,7 @@ const icons = {
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null)
+  const { t } = useLanguage()
   const modalRef = useRef(null)
   const modalTriggerRef = useRef(null)
 
@@ -41,7 +43,7 @@ export default function Projects() {
   return (
     <section className="section-pad" id="projects">
       <div className="container">
-        <SectionHeading index="04 — SELECTED WORK" title="Building for" accent="lending and finance." description="Selected Salesforce delivery across loan origination, integrations, and managed packages." />
+        <SectionHeading index="04 — SELECTED WORK" title={t('projectsTitle')} accent={t('projectsAccent')} description={t('projectsDescription')} />
         <div className="projects-grid">
           {portfolioData.projects.map((project, index) => {
             const Icon = icons[project.icon]
@@ -65,13 +67,13 @@ export default function Projects() {
                   modalTriggerRef.current = event.currentTarget
                   setSelectedProject(project)
                 }}>
-                  View project details <ArrowUpRight size={15} />
+                  {t('viewProject')} <ArrowUpRight size={15} />
                 </button>
               </motion.article>
             )
           })}
         </div>
-        <p className="privacy-note">Additional client names and proprietary implementation details are omitted; confirm public approval for each reference.</p>
+        <p className="privacy-note">{t('privacyNote')}</p>
       </div>
 
       {selectedProject && (
@@ -79,17 +81,17 @@ export default function Projects() {
           if (event.target === event.currentTarget) setSelectedProject(null)
         }}>
           <section className="project-modal" ref={modalRef} role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <button className="modal-close icon-button" type="button" onClick={() => setSelectedProject(null)} aria-label="Close project details">
+            <button className="modal-close icon-button" type="button" onClick={() => setSelectedProject(null)} aria-label={t('closeProject')}>
               <X size={19} />
             </button>
-            <p className="section-index">{selectedProject.number} — PROJECT DETAILS</p>
+            <p className="section-index">{selectedProject.number} — {t('projectDetails')}</p>
             <h2 id="modal-title">{selectedProject.title}</h2>
             <p>{selectedProject.description}</p>
-            <h3>Key contributions</h3>
+            <h3>{t('contributions')}</h3>
             <ul className="project-contributions">
               {selectedProject.contribution.map((item) => <li key={item}>{item}</li>)}
             </ul>
-            <h3>Technologies</h3>
+            <h3>{t('technologies')}</h3>
             <div className="project-tags">{selectedProject.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
           </section>
         </div>

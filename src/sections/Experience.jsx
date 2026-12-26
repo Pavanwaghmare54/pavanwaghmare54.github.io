@@ -2,12 +2,14 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, BriefcaseBusiness } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import { portfolioData } from '../data/portfolioData'
+import { useLanguage } from '../i18n/useLanguage'
 
 export default function Experience() {
+  const { t } = useLanguage()
   return (
     <section className="section-pad section-surface" id="experience">
       <div className="container">
-        <SectionHeading index="03 — CAREER" title="Where I’ve" accent="contributed." description="A growing journey in Salesforce and financial technology." />
+        <SectionHeading index="03 — CAREER" title={t('careerTitle')} accent={t('careerAccent')} description={t('careerDescription')} />
         <div className="timeline">
           {portfolioData.experience.map((item, index) => (
             <motion.article
@@ -22,7 +24,7 @@ export default function Experience() {
               <div className="timeline-card">
                 <div className="timeline-topline">
                   <span className="timeline-date">{item.dates}</span>
-                  {item.current && <span className="current-label"><i /> Current</span>}
+                  {item.current && <span className="current-label"><i /> {t('current')}</span>}
                 </div>
                 <h3>{item.role}</h3>
                 <div className="timeline-company">{item.company} <span>·</span> {item.location}</div>
@@ -31,10 +33,10 @@ export default function Experience() {
                   {item.technologies.map((technology) => <span key={technology}>{technology}</span>)}
                 </div>
                 <details className="timeline-details">
-                  <summary>Responsibilities and contributions</summary>
+                  <summary>{t('responsibilities')}</summary>
                   <ul>{item.responsibilities.map((responsibility) => <li key={responsibility}>{responsibility}</li>)}</ul>
                 </details>
-                <a className="text-link" href="#contact">Discuss my experience <ArrowUpRight size={14} /></a>
+                <a className="text-link" href="#contact">{t('discussExperience')} <ArrowUpRight size={14} /></a>
               </div>
             </motion.article>
           ))}

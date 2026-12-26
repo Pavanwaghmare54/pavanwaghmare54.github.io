@@ -1,9 +1,11 @@
 import { ArrowUp, Mail } from 'lucide-react'
 import { portfolioData } from '../data/portfolioData'
 import SocialIcon from './SocialIcon'
+import { useLanguage } from '../i18n/useLanguage'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
+  const { t } = useLanguage()
 
   return (
     <footer className="site-footer">
@@ -12,7 +14,7 @@ export default function Footer() {
           <span className="brand-mark">P</span>
           <span>Pavan<span className="brand-period">.</span></span>
         </a>
-        <p>Lending and financial services solutions, built on Salesforce.</p>
+        <p>{t('footerTagline')}</p>
         <div className="footer-links">
           {portfolioData.navigation.map((item) => (
             <a href={item.href} key={item.href}>{item.label}</a>

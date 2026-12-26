@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { BriefcaseBusiness, Braces, Layers3, Link, Network, ShieldCheck, Sparkles, Terminal } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import { portfolioData } from '../data/portfolioData'
+import { useLanguage } from '../i18n/useLanguage'
 
 const icons = {
   code: Braces,
@@ -15,10 +16,11 @@ const icons = {
 }
 
 export default function Skills() {
+  const { t } = useLanguage()
   return (
     <section className="section-pad" id="skills">
       <div className="container">
-        <SectionHeading index="02 — CAPABILITIES" title="Tools for the" accent="whole stack." description="A practical toolkit for building on Salesforce and beyond." />
+        <SectionHeading index="02 — CAPABILITIES" title={t('skillsTitle')} accent={t('skillsAccent')} description={t('skillsDescription')} />
         <div className="skills-grid">
           {portfolioData.skillGroups.map((group, index) => {
             const Icon = icons[group.icon]
@@ -33,7 +35,7 @@ export default function Skills() {
               >
                 <div className="skill-card-head">
                   <span className="skill-icon"><Icon size={19} /></span>
-                  <span className="skill-count">{String(group.skills.length).padStart(2, '0')} SKILLS</span>
+                  <span className="skill-count">{String(group.skills.length).padStart(2, '0')} {t('skillsCount')}</span>
                 </div>
                 <h3>{group.title}</h3>
                 <p>{group.description}</p>

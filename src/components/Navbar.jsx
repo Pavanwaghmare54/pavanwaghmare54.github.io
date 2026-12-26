@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { portfolioData } from '../data/portfolioData'
 import ThemeToggle from './ThemeToggle'
+import { useLanguage } from '../i18n/useLanguage'
 
 export default function Navbar({ theme, onThemeToggle }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
+  const { language, setLanguage, t } = useLanguage()
 
   useEffect(() => {
     const sections = ['home', ...portfolioData.navigation.map((item) => item.href.slice(1))]
@@ -57,14 +59,22 @@ export default function Navbar({ theme, onThemeToggle }) {
                 key={item.href}
                 onClick={closeMenu}
               >
-                {item.label}
+                {t(`nav.${item.href.slice(1)}`)}
               </a>
             ))}
           </div>
           <div className="nav-actions">
             <ThemeToggle theme={theme} onToggle={onThemeToggle} />
+            <label className="language-select" title={t('language')}>
+              <span className="sr-only">{t('language')}</span>
+              <select value={language} onChange={(event) => setLanguage(event.target.value)} aria-label={t('language')}>
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="mr">मराठी</option>
+              </select>
+            </label>
             <a className="button button-small button-outline" href={portfolioData.resumeUrl} download>
-              Download resume <ArrowUpRight size={14} />
+              {t('resume')} <ArrowUpRight size={14} />
             </a>
           </div>
         </div>

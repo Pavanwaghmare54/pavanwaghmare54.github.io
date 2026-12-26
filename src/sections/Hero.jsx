@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Download, Mail } from 'lucide-reac
 import { portfolioData } from '../data/portfolioData'
 import SocialIcon from '../components/SocialIcon'
 import profilePhoto from '../assets/pavan-profile.jpg'
+import { useLanguage } from '../i18n/useLanguage'
 
 const socialLinks = [
   { label: 'GitHub', href: portfolioData.contact.github, icon: <SocialIcon name="github" size={17} />, external: true },
@@ -11,6 +12,7 @@ const socialLinks = [
 ]
 
 export default function Hero() {
+  const { t } = useLanguage()
   return (
     <section className="hero-section section-pad" id="home">
       <div className="hero-grid container">
@@ -20,25 +22,25 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: 'easeOut' }}
         >
-          <div className="eyebrow"><span className="status-dot" /> Pune, India · Financial services</div>
-          <p className="hero-kicker">Salesforce engineering · Lending · Financial services</p>
-          <h1>Hi, I’m <span>Pavan<br className="desktop-break" /> Waghmare</span></h1>
+          <div className="eyebrow"><span className="status-dot" /> {t('heroEyebrow')}</div>
+          <p className="hero-kicker">{t('heroKicker')}</p>
+          <h1>{t('hello')} <span>Pavan<br className="desktop-break" /> Waghmare</span></h1>
           <h2>{portfolioData.heroHeadline}</h2>
           <p className="hero-intro">{portfolioData.title}</p>
           <p className="hero-description">{portfolioData.introduction}</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#projects">
-              Explore my work <ArrowRight size={16} />
+              {t('explore')} <ArrowRight size={16} />
             </a>
             <a className="button button-quiet" href="#contact">
-              Contact me <ArrowUpRight size={16} />
+              {t('contactMe')} <ArrowUpRight size={16} />
             </a>
             <a className="button button-quiet" href={portfolioData.resumeUrl} download>
-              Download resume <Download size={15} />
+              {t('resume')} <Download size={15} />
             </a>
           </div>
           <div className="hero-social-row">
-            <span>Find me on</span>
+            <span>{t('findMe')}</span>
             {socialLinks.map(({ label, href, icon, external }) => (
               <a
                 href={href}
@@ -81,7 +83,7 @@ export default function Hero() {
             <span className="tech-label">CURRENT TOOLKIT</span>
             {portfolioData.heroTechnologies.map((technology) => <span className="tech-pill" key={technology}>{technology}</span>)}
           </div>
-          <a className="scroll-cue" href="#about"><ArrowDown size={15} /> Scroll to explore</a>
+          <a className="scroll-cue" href="#about"><ArrowDown size={15} /> {t('scroll')}</a>
         </div>
       </div>
     </section>

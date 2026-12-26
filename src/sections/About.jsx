@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, Braces, BriefcaseBusiness, Globe2, Network, Package } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import { portfolioData } from '../data/portfolioData'
+import { useLanguage } from '../i18n/useLanguage'
 
 const icons = {
   briefcase: BriefcaseBusiness,
@@ -11,10 +12,11 @@ const icons = {
 }
 
 export default function About() {
+  const { t } = useLanguage()
   return (
     <section className="section-pad section-surface" id="about">
       <div className="container">
-        <SectionHeading index="01 — ABOUT" title="Engineering with" accent="purpose." description="A little about how I work and what I care about." />
+        <SectionHeading index="01 — ABOUT" title={t('aboutTitle')} accent={t('aboutAccent')} description={t('aboutDescription')} />
         <div className="about-layout">
           <motion.div
             className="about-copy"
@@ -26,7 +28,7 @@ export default function About() {
             <span className="about-mark"><Braces size={22} /></span>
             <p className="about-lead">{portfolioData.about.lead}</p>
             {portfolioData.about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            <a className="text-link" href="#experience">Explore my experience <ArrowUpRight size={15} /></a>
+            <a className="text-link" href="#experience">{t('experienceLink')} <ArrowUpRight size={15} /></a>
           </motion.div>
           <div className="highlight-stack">
             {portfolioData.about.highlights.map(({ icon, value, label }, index) => {
@@ -45,7 +47,7 @@ export default function About() {
               </motion.div>
               )
             })}
-            <p className="highlight-note">Figures from the supplied resume details.</p>
+            <p className="highlight-note">{t('figures')}</p>
           </div>
         </div>
         <div className="about-principles">

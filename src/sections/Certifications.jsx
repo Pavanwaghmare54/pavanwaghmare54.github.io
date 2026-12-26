@@ -2,14 +2,16 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, BadgeCheck, Sparkles, Terminal } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
 import { portfolioData } from '../data/portfolioData'
+import { useLanguage } from '../i18n/useLanguage'
 
 const icons = { terminal: Terminal, sparkles: Sparkles }
 
 export default function Certifications() {
+  const { t } = useLanguage()
   return (
     <section className="section-pad section-surface" id="certifications">
       <div className="container">
-        <SectionHeading index="05 — CREDENTIALS" title="Learning that" accent="keeps moving." description="Certifications and credentials earned along the way." />
+        <SectionHeading index="05 — CREDENTIALS" title={t('credentialsTitle')} accent={t('credentialsAccent')} description={t('credentialsDescription')} />
         <div className="cert-grid">
           {portfolioData.certifications.map((certification, index) => {
             const Icon = icons[certification.icon]
