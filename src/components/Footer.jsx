@@ -1,4 +1,4 @@
-import { ArrowUp, Mail, MessageCircle } from 'lucide-react'
+import { ArrowUp, Mail } from 'lucide-react'
 import { portfolioData } from '../data/portfolioData'
 import SocialIcon from './SocialIcon'
 
@@ -33,7 +33,7 @@ export default function Footer() {
             <Mail size={16} />
           </a>
           <a href={portfolioData.contact.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp">
-            <MessageCircle size={16} />
+            <SocialIcon name="whatsapp" size={16} />
           </a>
           <a className="back-top" href="#home" aria-label="Back to top">
             <ArrowUp size={16} />
